@@ -558,6 +558,14 @@ main > .section > .hero-wrapper:has(> .hero.banner) {
   max-width: none;
 }
 
+/* two lines reserved, text at their foot: the web font swap can't move the hero
+   (a table cell keeps the heading's inline wrapping, unlike flex) */
+.hero.banner.bottom .hero-title {
+  display: table-cell;
+  height: 2lh;
+  vertical-align: bottom;
+}
+
 .hero.banner.bottom .hero-media::after {
   background: linear-gradient(0deg,
     color-mix(in srgb, var(--ink-1000) 80%, transparent) 0%,

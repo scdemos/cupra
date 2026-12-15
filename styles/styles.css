@@ -133,9 +133,9 @@
   --duration-2: 220ms;
   --duration-3: 420ms;
 
-  /* chrome */
-  --announce-h: 2.5rem;
-  --header-h: 4.5rem;
+  /* chrome. CUPRA: drawer header, no announcement bar (reserved before the header loads) */
+  --announce-h: 0px;
+  --header-h: 5.5rem;
   --chrome-h: calc(var(--announce-h) + var(--header-h));
 }
 
