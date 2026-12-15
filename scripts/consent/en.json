@@ -2,38 +2,51 @@
   "preferencesLink": "Cookie preferences",
   "banner": {
     "consentModal": {
-      "title": "We use cookies",
-      "description": "We use cookies to measure how the site is used and to show content that fits your interests. You can accept all, keep only the necessary ones, or choose for yourself.",
+      "title": "Privacy is a value for CUPRA",
+      "description": "CUPRA uses its own and third-party cookies to save data on your activity. With them, we can analyze web traffic and give you a complete and personalized experience. Some cookies can be shared with third parties to show you more relevant online advertising. You can accept, reject, or manage them in the configurator. Want to know more? See our <a href=\"/en/legal-note/cookie-policy\">Cookie Policy.</a>",
       "acceptAllBtn": "Accept all",
-      "acceptNecessaryBtn": "Necessary only",
-      "showPreferencesBtn": "Manage preferences"
+      "acceptNecessaryBtn": "Reject",
+      "showPreferencesBtn": "Configure"
     },
     "preferencesModal": {
-      "title": "Cookie preferences",
+      "title": "Cookie Preference Center",
       "acceptAllBtn": "Accept all",
-      "acceptNecessaryBtn": "Necessary only",
-      "savePreferencesBtn": "Save preferences",
+      "acceptNecessaryBtn": "Reject optional cookies",
+      "savePreferencesBtn": "Confirm settings",
       "closeIconLabel": "Close",
       "sections": [
         {
-          "description": "Choose which cookies we may use. You can change this at any time from the link at the bottom of every page."
+          "title": "Your Privacy",
+          "description": "When you visit any web site, it may store or retrieve information on your browser, mostly in the form of cookies. This information might be about you, your preferences or your device and is mostly used to make the site work as you expect it to. Because we respect your right to privacy, you can choose not to allow some types of cookies. If you do not select any cookie and save your settings, you will be rejecting all optional cookies. <a href=\"/en/legal-note/cookie-policy\">Cookie Policy</a>"
         },
         {
-          "title": "Strictly necessary",
-          "description": "Needed for the site to work, for example to remember your choices here. Always on.",
+          "title": "Necessary Cookies",
+          "description": "These cookies are needed for the website to work and cannot be switched off. They are usually set in response to your actions, such as setting your privacy preferences.",
           "linkedCategory": "necessary"
         },
         {
-          "title": "Analytics",
-          "description": "Help us understand how visitors use the site so we can improve it.",
+          "title": "Analytical Cookies",
+          "description": "These cookies let us count visits and traffic sources so we can measure and improve the performance of our site.",
           "linkedCategory": "analytics"
         },
         {
-          "title": "Personalization",
-          "description": "Let us tailor content and offers to your interests. Needs analytics to be on.",
+          "title": "Personalisation Cookies",
+          "description": "These cookies let us tailor content and offers to your interests. They need analytical cookies to be on.",
           "linkedCategory": "targeting"
         }
       ]
     }
+  },
+  "gui": {
+    "consentModal": {
+      "layout": "box",
+      "position": "middle center"
+    },
+    "modal": true,
+    "buttonOrder": [
+      "all",
+      "show",
+      "necessary"
+    ]
   }
 }

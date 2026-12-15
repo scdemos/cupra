@@ -71,3 +71,75 @@ footer .cookie-preferences-link {
 footer .cookie-preferences-link:hover {
   color: var(--color-link-hover);
 }
+
+/* stylelint-disable selector-class-pattern -- the plugin's own class names */
+
+/* box layout (set in the site's consent text file): one column, the buttons stacked full width */
+#cc-main .cm--box {
+  --cc-modal-border-radius: var(--radius-m);
+
+  max-width: 38.75rem;
+  padding: var(--gap-s);
+}
+
+#cc-main .cm--box .cm__title {
+  font-size: var(--step-2);
+  font-weight: var(--weight-light, 300);
+}
+
+#cc-main .cm--box .cm__desc {
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+#cc-main .cm--box .cm__btns,
+#cc-main .cm--box .cm__btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-s);
+}
+
+/* !important: the plugin forces its two button groups and a divider on small screens */
+#cc-main .cm--box .cm__btn-group {
+  display: contents !important;
+}
+
+#cc-main .cm--box .cm__btns {
+  border-top: 0 !important;
+}
+
+#cc-main .cm--box .cm__btn {
+  min-height: 3.25rem;
+  margin: 0 !important;
+  border-width: 3px;
+  border-radius: calc(var(--radius-s) / 2);
+  font-size: var(--step-0);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+}
+
+#cc-main .cm--box .cm__btn:is([data-role="all"], [data-role="necessary"]) {
+  border-color: var(--color-text-strong);
+  background: var(--color-text-strong);
+  color: var(--color-bg);
+}
+
+
+#cc-main .cm--box .cm__btn[data-role="show"] {
+  border-color: var(--color-text-strong);
+  background: transparent;
+  color: var(--color-text-strong);
+}
+
+
+/* the preferences dialog follows the box banner's buttons */
+#cc-main:has(.cm--box) .pm__btn {
+  border-radius: calc(var(--radius-s) / 2);
+  text-transform: uppercase;
+}
+
+#cc-main:has(.cm--box) .pm__btn:not(.pm__btn--secondary) {
+  border-color: var(--color-text-strong);
+  background: var(--color-text-strong);
+  color: var(--color-bg);
+}

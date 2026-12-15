@@ -128,18 +128,33 @@ async function initConsent() {
     return { analytics, targeting: analytics && CookieConsent.acceptedCategory('targeting') };
   };
 
+  // a bar across the bottom by default (the page stays usable without choosing); a site can
+  // ask for another layout in its text file: "gui": { "consentModal": {...}, "modal": true }
+  const gui = config.text.gui || {};
   await CookieConsent.run({
     revision: CONSENT.revision,
     cookie: { name: CONSENT.cookie },
+    disablePageInteraction: !!gui.modal,
     guiOptions: {
-      // a bar across the bottom: the page stays usable without choosing
-      consentModal: { layout: 'bar inline', position: 'bottom', equalWeightButtons: true },
-      preferencesModal: { layout: 'box', equalWeightButtons: true },
+      consentModal: {
+        layout: 'bar inline', position: 'bottom', equalWeightButtons: true, ...gui.consentModal,
+      },
+      preferencesModal: { layout: 'box', equalWeightButtons: true, ...gui.preferencesModal },
     },
     categories: CATEGORIES,
     language: {
       default: config.lang,
       translations: { [config.lang]: config.text.banner },
+    },
+    // optional button order ("buttonOrder": ["all", "show", "necessary"]): the DOM is reordered
+    // before the plugin sets up its focus trap, so keyboard focus follows what the visitor sees
+    onModalReady: ({ modalName, modal }) => {
+      if (modalName !== 'consentModal' || !gui.buttonOrder) return;
+      const group = modal.querySelector('.cm__btn-group');
+      gui.buttonOrder.forEach((role) => {
+        const btn = modal.querySelector(`.cm__btn[data-role="${role}"]`);
+        if (group && btn) group.append(btn);
+      });
     },
     onConsent: () => applyConsent(current()),
     onChange: async ({ changedCategories }) => {
