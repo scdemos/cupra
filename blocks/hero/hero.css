@@ -478,6 +478,11 @@ main > .section > .hero-wrapper:has(> .hero.banner) {
   padding-block: var(--gap-2xl);
 }
 
+/* page-top hero: the header lies over the picture */
+main > .section:first-child .hero.banner .hero-inner {
+  padding-top: calc(var(--header-h) + var(--gap-l));
+}
+
 .hero.banner .hero-content {
   grid-template-columns: minmax(0, 1fr);
   max-width: 40rem;

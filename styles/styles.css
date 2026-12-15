@@ -135,7 +135,7 @@
 
   /* chrome. CUPRA: drawer header, no announcement bar (reserved before the header loads) */
   --announce-h: 0px;
-  --header-h: 5.5rem;
+  --header-h: 4.5rem;
   --chrome-h: calc(var(--announce-h) + var(--header-h));
 }
 
@@ -342,6 +342,20 @@ body.is-locked {
 
 header {
   height: var(--chrome-h);
+}
+
+@media (width >= 900px) {
+  :root {
+    --header-h: 6rem;
+  }
+}
+
+/* CUPRA: on a page that opens with a banner hero or a carousel, the header lies over its picture
+   (set here, before the header loads, so nothing moves) */
+body:has(main > div:first-child :is(.hero.banner, .carousel)) > header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
 }
 
 header .header,
@@ -821,6 +835,28 @@ main > .section.center :where(.section-layout-column) > .default-content-wrapper
 main > .section > .default-content-wrapper > h2,
 main > .section > .default-content-wrapper > .heading-group h2 {
   max-width: 20em;
+}
+
+/* boxed: the section's text in a bordered panel (e.g. a 404 or notice message) */
+main > .section.boxed > .default-content-wrapper {
+  width: min(100% - 2 * var(--gutter), 46rem);
+  padding: var(--gap-l) var(--gap-m);
+  border: 1px solid var(--color-border);
+}
+
+main > .section.boxed > .default-content-wrapper h2 {
+  font-size: var(--step-1);
+  text-transform: uppercase;
+}
+
+main > .section.boxed a.button:not(.primary, .secondary):any-link::before {
+  content: '';
+  width: 1.5rem;
+  border-top: 1px solid currentcolor;
+}
+
+main > .section.boxed a.button:not(.primary, .secondary):any-link::after {
+  content: none;
 }
 
 main > .section.split:not(.prose) .split-body p:not(.button-container) {

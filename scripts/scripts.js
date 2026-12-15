@@ -745,7 +745,8 @@ function placeErrorContent(main, content) {
   const sections = [...content.children];
   const art = main.querySelector('.error-code');
   main.replaceChildren(...sections);
-  if (art) sections[0].prepend(art);
+  // a fragment that opens with its own hero needs no "404" art
+  if (art && !sections[0].querySelector('.hero')) sections[0].prepend(art);
 }
 
 /**
@@ -865,6 +866,13 @@ async function loadLazy(doc) {
   const headerEl = doc.querySelector('header');
   const footerEl = doc.querySelector('footer');
   loadHeader(headerEl);
+  /* the site's own favicon, versioned so browsers drop an icon cached from an earlier site */
+  if (!doc.head.querySelector('link[rel~="icon"]')) {
+    const icon = doc.createElement('link');
+    icon.rel = 'icon';
+    icon.href = '/favicon.ico?v=2';
+    doc.head.append(icon);
+  }
   const templateName = getMetadata('template');
   if (templateName) {
     document.body.classList.add(templateName);

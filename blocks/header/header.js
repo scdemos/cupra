@@ -1,4 +1,4 @@
-import { getMetadata, readBlockConfig } from '../../scripts/aem.js';
+import { createOptimizedPicture, getMetadata, readBlockConfig } from '../../scripts/aem.js';
 import { createTag, fetchFragment, getMarket } from '../../scripts/shared.js';
 
 /**
@@ -42,6 +42,7 @@ const ICON_PATHS = {
   vimeo: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M7.5 10 9 9c1 0 1.6 5.5 2.6 6.5 1.6-1 3.6-4 4.1-6.5"/>',
   link: '<path d="M7 17 17 7M8 7h9v9"/>',
   bag: '<path d="M5.5 8h13l-1 12.5h-11L5.5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>',
+  bolt: '<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
   sparkle: '<path d="M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13l-5.6-2 5.6-2Z"/><path d="M18.5 3v3M17 4.5h3"/>',
 };
 
@@ -244,12 +245,72 @@ function buildRailSearch({ label, href }) {
   return form;
 }
 
+/**
+ * Card grid for a drawer section whose sub-links carry pictures. Each card shows the picture,
+ * the link text with its last words (the picture's alt text) in bold, and the item's tags
+ * (trailing text, comma separated). Labels: `filters` (chip order), `all`, `electric` (bolt icon).
+ * @param {object} item parsed nav item
+ * @param {object} labels nav labels
+ * @returns {HTMLElement}
+ */
+function buildDrawerCards(item, labels) {
+  const wrap = createTag('div', { class: 'header-drawer-cards' });
+  const split = (v) => (v || '').split(',').map((x) => x.trim()).filter(Boolean);
+  const grid = createTag('ul', { class: 'header-drawer-cards-grid' });
+  const cards = item.links.map((l) => {
+    const tags = split(l.desc);
+    const alt = (l.img?.querySelector('img') || l.img)?.getAttribute('alt')?.trim() || '';
+    const at = alt ? l.label.toLowerCase().lastIndexOf(alt.toLowerCase()) : -1;
+    const pre = at > 0 ? l.label.slice(0, at).trim() : '';
+    const name = at > 0 ? l.label.slice(at) : l.label;
+    const a = createTag('a', { href: l.href, 'aria-label': l.label });
+    if (l.img) {
+      const src = (l.img.querySelector('img') || l.img).getAttribute('src');
+      const pic = createOptimizedPicture(src, alt, false, [{ width: '750' }]);
+      a.append(createTag('span', { class: 'header-drawer-card-media' }, pic));
+    }
+    if (labels.electric && tags.some((t) => t.toLowerCase() === labels.electric.toLowerCase())) {
+      a.insertAdjacentHTML('beforeend', icon('bolt', 'header-drawer-card-bolt'));
+    }
+    if (pre) a.append(createTag('span', { class: 'header-drawer-card-pre' }, pre));
+    a.append(createTag('strong', { class: 'header-drawer-card-name' }, name));
+    const li = createTag('li', {}, a);
+    li.dataset.tags = tags.join('|');
+    grid.append(li);
+    return { li, tags };
+  });
+  const order = split(labels.filters);
+  const found = [...new Set(cards.flatMap((c) => c.tags))];
+  const chips = [...order.filter((t) => found.includes(t)), ...found.filter((t) => !order.includes(t))];
+  if (chips.length > 1) {
+    const bar = createTag('div', { class: 'header-drawer-filters', role: 'group', 'aria-label': item.label });
+    const set = (tag, btn) => {
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((c) => { c.li.hidden = !!tag && !c.tags.includes(tag); });
+    };
+    [null, ...chips].forEach((tag) => {
+      const btn = createTag('button', { type: 'button', 'aria-pressed': String(!tag) }, tag || labels.all || 'All');
+      btn.addEventListener('click', () => set(tag, btn));
+      bar.append(btn);
+    });
+    wrap.append(bar);
+  }
+  wrap.append(grid);
+  if (item.promo) {
+    wrap.append(createTag('a', { class: 'header-drawer-cards-overview', href: item.promo.href }, item.promo.label));
+  }
+  if (item.href) {
+    wrap.append(createTag('a', { class: 'header-drawer-cards-overview', href: item.href }, `${labels.overview || 'Explore'} ${item.label}`));
+  }
+  return wrap;
+}
+
 function parseNav(section) {
   const top = section?.querySelector('ul');
   if (!top) return [];
   return [...top.children].map((li, i) => {
     const a = li.querySelector(':scope > a, :scope > p > a, :scope > strong > a');
-    const label = a ? a.textContent.trim() : li.firstChild?.textContent.trim();
+    const label = a ? a.textContent.trim() : (li.querySelector(':scope > p')?.textContent || li.firstChild?.textContent || '').trim();
     const links = [];
     let promo = null;
     li.querySelectorAll(':scope > ul > li, :scope > ol > li').forEach((sub) => {
@@ -257,6 +318,7 @@ function parseNav(section) {
       if (!link) return;
       const item = {
         label: link.textContent.trim(), href: authoredHref(link), desc: trailingText(sub),
+        img: sub.querySelector('picture') || sub.querySelector('img'),
       };
       if (link.closest('strong')) promo = item;
       else links.push(item);
@@ -529,16 +591,24 @@ export default async function decorate(block) {
       drawerNav.append(createTag('a', { class: 'header-drawer-link', href: item.href }, item.label));
       return;
     }
-    const details = createTag('details');
+    const details = createTag('details', { name: 'header-drawer-menu' });
     if (isActive(item)) details.open = true;
     const summary = createTag('summary', {}, item.label);
     summary.insertAdjacentHTML('beforeend', icon('chevron'));
+    details.append(summary);
+    /* sub-links with pictures (e.g. a model range) become a card grid, filterable by their tags */
+    if (item.links.some((l) => l.img)) {
+      details.classList.add('has-cards');
+      details.append(buildDrawerCards(item, labels));
+      drawerNav.append(details);
+      return;
+    }
     const ul = createTag('ul');
     if (item.href) ul.append(createTag('li', {}, createTag('a', { href: item.href }, `${labels.overview || 'Explore'} ${item.label}`)));
     [...item.links, ...(item.promo ? [item.promo] : [])].forEach((l) => {
       ul.append(createTag('li', {}, createTag('a', { href: l.href }, l.label)));
     });
-    details.append(summary, ul);
+    details.append(ul);
     drawerNav.append(details);
   });
   const drawerActions = createTag('div', { class: 'header-drawer-actions' });
@@ -600,16 +670,38 @@ export default async function decorate(block) {
   });
 
   /* drawer behaviour */
+  const wideDrawer = window.matchMedia('(width >= 900px)');
   const setDrawer = (open) => {
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? (labels.close || 'Close menu') : (labels.menu || 'Menu'));
     if (open) drawer.style.top = `${bar.getBoundingClientRect().bottom}px`;
+    /* wide drawer: two panes, so one section is always shown on the right */
+    if (open && wideDrawer.matches && !drawer.querySelector('details[open]')) {
+      const first = drawer.querySelector('details');
+      if (first) first.open = true;
+    }
     drawer.hidden = !open;
     document.body.classList.toggle('is-locked', open);
     if (open) drawer.querySelector('summary, a')?.focus();
   };
   menuBtn.addEventListener('click', () => setDrawer(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  /* wide drawer: the open section stays open (clicking it again does not empty the right pane) */
+  drawer.querySelectorAll('details > summary').forEach((summary) => {
+    summary.addEventListener('click', (e) => {
+      if (wideDrawer.matches && summary.parentElement.open) e.preventDefault();
+    });
+  });
+  wideDrawer.addEventListener('change', (e) => {
+    if (e.matches && !drawer.hidden && !drawer.querySelector('details[open]')) {
+      const first = drawer.querySelector('details');
+      if (first) first.open = true;
+    }
+  });
   closeOnEscape(drawer, () => setDrawer(false), menuBtn);
+  /* the bar changes height at breakpoints: keep an open drawer right under it */
+  window.addEventListener('resize', () => {
+    if (!drawer.hidden) drawer.style.top = `${bar.getBoundingClientRect().bottom}px`;
+  }, { passive: true });
   if (drawerLayout) return;
   window.matchMedia(rail ? '(width >= 900px)' : '(width >= 1200px)').addEventListener('change', (e) => {
     if (e.matches && !drawer.hidden) setDrawer(false);

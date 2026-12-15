@@ -993,12 +993,21 @@ body.nav-layout-rail {
    ========================================================================== */
 body.nav-layout-drawer {
   --announce-h: 0px;
-  --header-h: 5.5rem;
+  --header-h: 4.5rem;
   --chrome-h: var(--header-h);
 }
 
 body.nav-layout-drawer header:has(> .header) {
   position: relative;
+}
+
+/* over a page-top hero or carousel (see styles.css): no bar, a soft shade keeps the icons legible */
+body.nav-layout-drawer:has(main > div:first-child :is(.hero.banner, .carousel)) > header:has(> .header) {
+  position: absolute;
+}
+
+body:has(main > div:first-child :is(.hero.banner, .carousel)) .header.nav-layout-drawer .header-bar {
+  background: linear-gradient(180deg, rgb(0 0 0 / 45%), transparent);
 }
 
 .header.nav-layout-drawer .header-bar {
@@ -1012,9 +1021,12 @@ body.nav-layout-drawer header:has(> .header) {
   width: calc(100% - 2 * var(--gutter));
 }
 
+/* small screens show the CUPRA symbol only (the left end of the wordmark logo) */
 .header.nav-layout-drawer .header-logo {
-  width: auto;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.5rem;
+  object-fit: cover;
+  object-position: left center;
 }
 
 /* the logo carries the wordmark */
@@ -1067,15 +1079,163 @@ body.nav-layout-drawer header:has(> .header) {
 }
 
 @media (width >= 900px) {
+  body.nav-layout-drawer {
+    --header-h: 6rem;
+  }
+
   .header.nav-layout-drawer .header-logo {
+    width: auto;
     height: 3rem;
+    object-fit: contain;
+  }
+
+  /* two panes: the menu list on the left, the open section on the right */
+  .header.nav-layout-drawer .header-drawer:not([hidden]) {
+    display: block;
+    overflow: auto;
   }
 
   .header.nav-layout-drawer .header-drawer nav {
+    position: relative;
     columns: 1;
-    max-width: 40rem;
+    min-height: 100%;
+    max-width: none;
+    padding-inline-end: 64%;
+  }
+
+  .header.nav-layout-drawer .header-drawer nav::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 35%;
+    border-inline-start: var(--border);
+  }
+
+  .header.nav-layout-drawer .header-drawer nav summary {
+    width: fit-content;
+    padding-inline: var(--gap-s);
+    border: 1px solid transparent;
+    border-radius: var(--radius-s);
+  }
+
+  .header.nav-layout-drawer .header-drawer nav details[open] summary {
+    border-color: var(--color-border);
+    background: rgb(from var(--color-text) r g b / 10%);
+  }
+
+  .header.nav-layout-drawer .header-drawer nav summary .chrome-icon {
+    display: none;
+  }
+
+  .header.nav-layout-drawer .header-drawer nav .header-drawer-link {
+    padding-inline: var(--gap-s);
+  }
+
+  .header.nav-layout-drawer .header-drawer nav details > :not(summary) {
+    position: absolute;
+    inset: 0 0 auto 38%;
+    padding: 0;
+  }
+
+  .header.nav-layout-drawer .header-drawer nav details > ul li a {
+    display: block;
+    padding-block: var(--gap-xs);
   }
 }
+
+/* drawer card grid (sub-links with pictures, e.g. a model range) */
+.header.nav-layout-drawer .header-drawer-cards {
+  padding-block: var(--gap-s) var(--gap-m);
+}
+
+.header.nav-layout-drawer .header-drawer-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-xs);
+  margin-block-end: var(--gap-m);
+}
+
+.header.nav-layout-drawer .header-drawer-filters button {
+  min-height: 2.5rem;
+  padding: 0 var(--gap-m);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgb(from var(--color-text) r g b / 12%);
+  color: inherit;
+  font: inherit;
+  font-size: var(--step-n1);
+  cursor: pointer;
+}
+
+.header.nav-layout-drawer .header-drawer-filters button[aria-pressed="true"] {
+  border-color: currentcolor;
+  background: rgb(from var(--color-text) r g b / 20%);
+}
+
+.header.nav-layout-drawer .header-drawer-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-m) var(--gap-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header.nav-layout-drawer .header-drawer-cards-grid li[hidden] {
+  display: none;
+}
+
+.header.nav-layout-drawer .header-drawer-cards-grid a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.header.nav-layout-drawer .header-drawer-card-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  margin-block-end: var(--gap-xs);
+}
+
+.header.nav-layout-drawer .header-drawer-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.header.nav-layout-drawer .header-drawer-cards-grid a:hover img {
+  transform: scale(1.04);
+}
+
+.header.nav-layout-drawer .header-drawer-card-bolt {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 1.4;
+}
+
+.header.nav-layout-drawer .header-drawer-card-pre {
+  font-size: var(--step-n1);
+}
+
+.header.nav-layout-drawer .header-drawer-card-name {
+  font-size: var(--step-n1);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+}
+
+.header.nav-layout-drawer .header-drawer-cards-overview {
+  display: inline-block;
+  margin-block-start: var(--gap-m);
+}
+
 
 @media (width >= 1200px) {
   .header.nav-layout-drawer .header-nav {
@@ -1093,5 +1253,21 @@ body.nav-layout-drawer header:has(> .header) {
 
   .header.nav-layout-drawer .header-drawer:not([hidden]) {
     display: block;
+  }
+}
+
+@media (width >= 900px) {
+  .header.nav-layout-drawer .header-drawer-filters {
+    justify-content: center;
+  }
+
+  .header.nav-layout-drawer .header-drawer-cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap-l) var(--gap-m);
+  }
+
+  .header.nav-layout-drawer .header-drawer-card-pre,
+  .header.nav-layout-drawer .header-drawer-card-name {
+    font-size: var(--step-0);
   }
 }
