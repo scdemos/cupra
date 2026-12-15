@@ -10,6 +10,7 @@ function showSlide(block, index, { focus = false } = {}) {
   const next = (index + count) % count;
   block.dataset.activeSlide = next;
 
+  if (slides[next]) releasePictures(slides[next]);
   slides.forEach((slide, i) => {
     const active = i === next;
     slide.classList.toggle('active', active);
@@ -37,6 +38,36 @@ function showSlide(block, index, { focus = false } = {}) {
   if (focus) slides[next].querySelector('h1, h2, h3')?.focus({ preventScroll: true });
 }
 
+/**
+ * Slides after the first sit in the viewport behind it, so `loading="lazy"` still fetches them
+ * and they compete with the first slide (the LCP image). Their sources wait until the first
+ * slide's picture has loaded or the slide is shown.
+ * @param {Element} picture
+ */
+function holdPicture(picture) {
+  picture.querySelectorAll('source[srcset]').forEach((source) => {
+    source.dataset.srcset = source.getAttribute('srcset');
+    source.removeAttribute('srcset');
+  });
+  const img = picture.querySelector('img');
+  if (img?.getAttribute('src')) {
+    img.dataset.src = img.getAttribute('src');
+    img.removeAttribute('src');
+  }
+}
+
+/** Restores the sources held by holdPicture. @param {Element} scope */
+function releasePictures(scope) {
+  scope.querySelectorAll('source[data-srcset]').forEach((source) => {
+    source.setAttribute('srcset', source.dataset.srcset);
+    delete source.dataset.srcset;
+  });
+  scope.querySelectorAll('img[data-src]').forEach((img) => {
+    img.setAttribute('src', img.dataset.src);
+    delete img.dataset.src;
+  });
+}
+
 function buildSlide(row, index) {
   const slide = createTag('div', {
     class: 'carousel-slide',
@@ -51,6 +82,8 @@ function buildSlide(row, index) {
       { media: '(min-width: 900px)', width: '2000' },
       { width: '900' },
     ]);
+    if (index === 0) optimized.querySelector('img')?.setAttribute('fetchpriority', 'high');
+    else holdPicture(optimized);
     slide.append(createTag('div', { class: 'carousel-slide-media' }, optimized));
   }
   const content = createTag('div', { class: 'carousel-slide-content' });
@@ -188,5 +221,14 @@ export default function decorate(block) {
   if (rows.length > 1) block.append(buildControls(block, rows.length));
   if (showcase) buildThumbs(block, thumbs);
   showSlide(block, 0);
+  /* the other slides load once the first slide's picture has (or after 3 s at the latest) */
+  const release = () => releasePictures(block);
+  const lcp = block.querySelector('.carousel-slide-media img');
+  if (!lcp || lcp.complete) setTimeout(release, 0);
+  else {
+    lcp.addEventListener('load', release, { once: true });
+    lcp.addEventListener('error', release, { once: true });
+    setTimeout(release, 3000);
+  }
   if (rows.length > 1) startAutoplay(block);
 }
