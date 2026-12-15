@@ -80,7 +80,7 @@ function buildSlide(row, index) {
   if (img) {
     const optimized = createOptimizedPicture(img.src, img.alt || '', index === 0, [
       { media: '(min-width: 900px)', width: '2000' },
-      { width: '900' },
+      { width: '750' },
     ]);
     if (index === 0) optimized.querySelector('img')?.setAttribute('fetchpriority', 'high');
     else holdPicture(optimized);
