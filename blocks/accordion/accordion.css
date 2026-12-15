@@ -1,0 +1,63 @@
+/* Accordion: question rows with a chevron; answers open below */
+.accordion {
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+}
+
+.accordion .accordion-item {
+  border-bottom: var(--border);
+}
+
+.accordion .accordion-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-s);
+  min-height: 3rem;
+  padding-block: var(--gap-xs);
+  color: var(--color-text-strong);
+  font-size: var(--step-n1);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+
+.accordion .accordion-question::-webkit-details-marker {
+  display: none;
+}
+
+.accordion .accordion-question > p {
+  margin: 0;
+}
+
+.accordion .accordion-question::after {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid currentcolor;
+  border-bottom: 1.5px solid currentcolor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--duration-2) var(--ease-out);
+}
+
+.accordion .accordion-item[open] > .accordion-question::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.accordion .accordion-question:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.accordion .accordion-answer {
+  padding-bottom: var(--gap-m);
+  color: var(--color-text);
+  font-size: var(--step-n1);
+}
+
+.accordion .accordion-answer > :last-child {
+  margin-bottom: 0;
+}

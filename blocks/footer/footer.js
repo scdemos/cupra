@@ -13,6 +13,7 @@ const SOCIAL = [
   ['x', /(^|\.)(x|twitter)\.com$/],
   ['tiktok', /(^|\.)tiktok\.com$/],
   ['pinterest', /(^|\.)pinterest\.[a-z.]+$/],
+  ['vimeo', /(^|\.)vimeo\.com$/],
 ];
 
 const isExternal = (a) => /^https?:/.test(authoredHref(a));
@@ -138,7 +139,10 @@ export default async function decorate(block) {
 
   /* sections in order: intro, link columns, bottom row (an empty section skips one);
      a footer with a single section is just the bottom row */
-  const [introSec, colsSec, bottomSec] = sections.length === 1 ? [null, null, ...sections] : sections;
+  /* without an intro, a first section of headed link lists is the columns section */
+  const noIntro = sections.length === 1 ? [null, null]
+    : (sections.length === 2 && sections[0].querySelector(':is(h2, h3, h4) + ul') && [null]) || [];
+  const [introSec, colsSec, bottomSec] = [...noIntro, ...sections];
   const labels = sections.reduce((all, sec) => ({ ...all, ...readLabels(sec) }), {});
   block.textContent = '';
   block.classList.add('surface-ink');
@@ -172,7 +176,7 @@ export default async function decorate(block) {
     }
     intro.append(createTag('p', { class: 'footer-lede' }, p.textContent.trim()));
   });
-  top.append(intro);
+  if (intro.children.length) top.append(intro);
 
   /* link columns */
   if (colsSec) {

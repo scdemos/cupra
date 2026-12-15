@@ -3,6 +3,7 @@ import {
   createTag,
   fetchQueryIndexAll,
   getAuthoredLinks,
+  loadPlaceholders,
   normalizePath,
   resolveArticlesFromIndex,
 } from '../../scripts/shared.js';
@@ -143,9 +144,19 @@ const isSvg = (src) => /\.svg(\?|$)/i.test(new URL(src, window.location.href).pa
  * Enhance a decorated default card: plain links with one stretched primary link,
  * eyebrow line before the heading, and icon badge (rendered as a CSS mask).
  */
-function enhanceCard(li) {
+function enhanceCard(li, keepButtons = false) {
   const body = li.querySelector('.cards-card-body');
   if (!body) return;
+
+  /* `specs` cards keep their authored buttons and are not one link */
+  if (keepButtons) {
+    const heading = body.querySelector('h2, h3, h4');
+    const prev = heading?.previousElementSibling;
+    if (prev?.tagName === 'P' && !prev.querySelector('a, picture') && prev.textContent.trim().length <= 40) {
+      prev.classList.add('cards-card-eyebrow');
+    }
+    return;
+  }
 
   body.querySelectorAll('.button-container').forEach((p) => p.classList.remove('button-container'));
   body.querySelectorAll('a.button').forEach((a) => a.classList.remove('button', 'primary', 'secondary'));
@@ -205,7 +216,8 @@ function decorateDefault(block) {
     }
 
     const linkEl = li.querySelector('.cards-card-image a[href]') || li.querySelector('.cards-card-body a[href]');
-    if (linkEl) {
+    /* `specs` cards keep their button; the others become one link */
+    if (linkEl && !block.classList.contains('specs')) {
       const wrapper = createTag('div', { class: 'cards-card-link' });
       while (li.firstChild) wrapper.append(li.firstChild);
       li.append(wrapper);
@@ -216,7 +228,7 @@ function decorateDefault(block) {
       linkEl.classList.remove('button');
     }
 
-    enhanceCard(li);
+    enhanceCard(li, block.classList.contains('specs'));
     if (!li.querySelector('.cards-card-image')) li.classList.add('cards-card-text-only');
 
     const article = createTag('article');
@@ -235,12 +247,46 @@ function decorateDefault(block) {
       img.loading = 'lazy';
       return;
     }
-    const wide = (block.classList.contains('stories') && idx === 0) || block.classList.contains('cover');
+    const wide = (block.classList.contains('stories') && idx === 0)
+      || block.classList.contains('cover') || block.classList.contains('overlay');
     const width = wide ? '1200' : '750';
     picture.replaceWith(createOptimizedPicture(img.src, img.alt || '', false, [{ width }]));
   });
 
   block.replaceChildren(ul);
+}
+
+/**
+ * `cards scroller`: one horizontal row of cards that scrolls (snap points, wheel, touch) with
+ * previous/next buttons; labels come from the `scroller-previous` / `scroller-next` placeholders.
+ * @param {Element} block
+ */
+async function addScroller(block) {
+  const list = block.querySelector(':scope > ul');
+  if (!list) return;
+  const labels = await loadPlaceholders().catch(() => ({}));
+  block.setAttribute('role', 'region');
+  block.setAttribute('aria-roledescription', 'carousel');
+  block.setAttribute('aria-label', block.closest('.section')?.querySelector('h2, h3')?.textContent.trim() || 'Cards');
+  list.tabIndex = 0;
+  const step = (dir) => {
+    const card = list.querySelector(':scope > li');
+    const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+    list.scrollBy({ left: dir * ((card?.offsetWidth || 300) + gap), behavior: 'smooth' });
+  };
+  const prev = createTag('button', { type: 'button', class: 'cards-scroller-prev', 'aria-label': labels['scroller-previous'] || 'Previous' });
+  const next = createTag('button', { type: 'button', class: 'cards-scroller-next', 'aria-label': labels['scroller-next'] || 'Next' });
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  const sync = () => {
+    prev.disabled = list.scrollLeft <= 1;
+    next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+  };
+  list.addEventListener('scroll', sync, { passive: true });
+  /* also when the section is revealed: a hidden list measures zero and disables both buttons */
+  new ResizeObserver(sync).observe(list);
+  block.append(createTag('div', { class: 'cards-scroller-controls' }, [prev, next]));
+  requestAnimationFrame(sync);
 }
 
 /**
@@ -274,4 +320,5 @@ export default async function decorate(block) {
     decorateDefault(block);
   }
   if (block.classList.contains('switchable')) addViewToggle(block);
+  if (block.classList.contains('scroller')) await addScroller(block);
 }

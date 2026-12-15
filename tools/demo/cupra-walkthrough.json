@@ -1,0 +1,97 @@
+{
+  "topbarTitle": "CUPRA on Edge Delivery Services",
+  "topbarSubtitle": "cupra.com/en rebuilt on AEM Edge Delivery, authored in Experience Workspace",
+  "slides": [
+    {
+      "eyebrowLabel": "The site",
+      "slideTitle": "cupra.com/en, rebuilt",
+      "leadParagraph": "Sixteen pages from cupra.com/en with their own copy, images and metadata: home, the model range, the CUPRA Raval, CUPRA Approved, finance, electric and hybrid, business, owners, Design House, the brand universe, the DarkRebel story, support, FAQs and the legal pages.",
+      "bulletPoints": [
+        "Dark CUPRA look: copper accents, light uppercase headings, drawer navigation",
+        "Header, footer and the contact strip are shared fragments, edited once",
+        "Every CTA leads to a demo page or to the matching cupra.com page"
+      ],
+      "openInBrowser": [
+        { "buttonText": "Home", "url": "https://main--cupra--scdemos.aem.live/en/" },
+        { "buttonText": "CUPRA Raval", "url": "https://main--cupra--scdemos.aem.live/en/cars/raval" },
+        { "buttonText": "Original site", "url": "https://www.cupra.com/en" }
+      ],
+      "keyTakeaways": "Same brand, same content, a fraction of the page weight."
+    },
+    {
+      "eyebrowLabel": "Authoring",
+      "slideTitle": "Edit a page in Experience Workspace",
+      "leadParagraph": "Every page is a document. Blocks are tables, sections are separated by rules, and a preview is one click away.",
+      "bulletPoints": [
+        "Open the Owners page, change the hero text, preview",
+        "Swap a card image in the Owners Hub grid",
+        "Edit the shared contact strip once and see it change on every page"
+      ],
+      "openInBrowser": [
+        { "buttonText": "Edit Owners", "url": "https://da.live/edit#/scdemos/cupra/en/owners" },
+        { "buttonText": "Edit contact strip", "url": "https://da.live/edit#/scdemos/cupra/fragments/contact-cta" },
+        { "buttonText": "All content", "url": "https://da.live/#/scdemos/cupra" }
+      ],
+      "keyTakeaways": "Authors work in documents, not in a CMS form."
+    },
+    {
+      "eyebrowLabel": "Building blocks",
+      "slideTitle": "New CUPRA constructs, reusable everywhere",
+      "leadParagraph": "The CUPRA look is built from a handful of block variants that authors pick by name.",
+      "bulletPoints": [
+        "Carousel (showcase): the full-bleed model slider on the home page",
+        "Cards (overlay, tall, scroller, top, cutout, specs): image tiles, sliders, model cut-outs and spec cards",
+        "Hero (banner, bottom): full-width heroes, title at the foot for artwork with its own type",
+        "Accordion: native FAQ disclosures",
+        "Header (drawer): the CUPRA slide-out menu"
+      ],
+      "openInBrowser": [
+        { "buttonText": "Models (cards)", "url": "https://main--cupra--scdemos.aem.live/en/cars" },
+        { "buttonText": "Brand (sliders)", "url": "https://main--cupra--scdemos.aem.live/en/brand" },
+        { "buttonText": "Design House (hero)", "url": "https://main--cupra--scdemos.aem.live/en/cupra-design-house" }
+      ]
+    },
+    {
+      "eyebrowLabel": "Performance",
+      "slideTitle": "Fast by default",
+      "leadParagraph": "Pages load in three phases: what is needed for the first view, the rest of the page, then marketing tags after consent. Images are resized and served as WebP for each screen.",
+      "bulletPoints": [
+        "Run PageSpeed Insights on the home page and on the original side by side",
+        "Marketing tags wait for cookie consent"
+      ],
+      "openInBrowser": [
+        { "buttonText": "PageSpeed: demo", "url": "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fmain--cupra--scdemos.aem.live%2Fen%2F" },
+        { "buttonText": "PageSpeed: cupra.com", "url": "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwww.cupra.com%2Fen" }
+      ]
+    },
+    {
+      "eyebrowLabel": "Search and forms",
+      "slideTitle": "Site search and the contact form",
+      "leadParagraph": "Search runs on the site's own index; the International Customer Care form is a sheet authors edit like a spreadsheet.",
+      "bulletPoints": [
+        "Type \"Raval\" or \"warranty\" in the header search",
+        "Open the contact form: the current-car list changes with the answer to \"Do you own a CUPRA?\"",
+        "Add or rename a form field in the forms/international-customer-care sheet"
+      ],
+      "openInBrowser": [
+        { "buttonText": "Search", "url": "https://main--cupra--scdemos.aem.live/en/search?q=raval" },
+        { "buttonText": "Contact form", "url": "https://main--cupra--scdemos.aem.live/en/customer-support#contact-us" },
+        { "buttonText": "Form sheet", "url": "https://da.live/sheet#/scdemos/cupra/forms/international-customer-care" }
+      ],
+      "keyTakeaways": "Demo submissions go to the shared demo endpoint, not to CUPRA."
+    },
+    {
+      "eyebrowLabel": "Optimise",
+      "slideTitle": "Add an experiment or a campaign",
+      "leadParagraph": "Nothing is switched on by default. To show one, add two metadata rows to a page in Experience Workspace.",
+      "bulletPoints": [
+        "Experiment: Experiment = raval-hero, Experiment Variants = /experiments/raval-hero/challenger-1 (a copy of the Raval page with another hero)",
+        "Campaign: Campaign-electric = /campaigns/electric/ (a folder with an index page)",
+        "Open the page with ?experiment=raval-hero/challenger-1 or ?campaign=electric to see the variant"
+      ],
+      "openInBrowser": [
+        { "buttonText": "Raval page metadata", "url": "https://da.live/edit#/scdemos/cupra/en/cars/raval" }
+      ]
+    }
+  ]
+}

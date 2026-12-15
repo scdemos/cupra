@@ -340,7 +340,7 @@ html[data-theme='dark'] .hero.home .hero-title em {
 .hero.home .hero-art {
   position: relative;
   border-radius: var(--radius-xl);
-  box-shadow: 0 40px 80px -40px rgb(91 63 217 / 55%);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 55%);
 }
 
 .hero.home .hero-art img {
@@ -543,5 +543,35 @@ main > .section > .hero-wrapper:has(> .hero.banner) {
 @media (width >= 1200px) {
   .hero.banner {
     min-height: 35rem;
+  }
+}
+
+/* banner · bottom: title centred at the foot of the image, for artwork with its own type */
+.hero.banner.bottom {
+  align-items: end;
+  min-height: 34rem;
+  text-align: center;
+}
+
+.hero.banner.bottom .hero-content {
+  justify-items: center;
+  max-width: none;
+}
+
+.hero.banner.bottom .hero-media::after {
+  background: linear-gradient(0deg,
+    color-mix(in srgb, var(--ink-1000) 80%, transparent) 0%,
+    transparent 45%);
+}
+
+@media (width >= 900px) {
+  .hero.banner.bottom {
+    min-height: 40rem;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero.banner.bottom {
+    min-height: 46rem;
   }
 }

@@ -12,8 +12,8 @@
   padding: 0;
   border: 0;
   color: var(--color-text-strong);
-  font-size: var(--step-4);
-  font-weight: var(--weight-black);
+  font-size: var(--step-3);
+  font-weight: var(--weight-regular);
   line-height: 1.15;
   letter-spacing: var(--tracking-snug);
   text-wrap: balance;

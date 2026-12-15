@@ -75,12 +75,12 @@ footer .footer {
 
 .footer .footer-col h2 {
   margin: 0 0 var(--gap-xs);
-  color: var(--color-text-muted);
+  color: var(--color-text-strong);
   font-family: var(--font-sans);
-  font-size: var(--step-n2);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+  font-size: var(--step-n1);
+  font-weight: var(--weight-semibold);
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .footer .footer-col ul,
@@ -226,7 +226,7 @@ footer .footer {
 }
 
 @media (width >= 900px) {
-  .footer .footer-top {
+  .footer .footer-top:has(> .footer-intro) {
     grid-template-columns: 1fr 1.6fr;
   }
 }
@@ -369,8 +369,14 @@ footer .footer.footer-no-top {
    Alignment (metadata `footer-align: center`)
    ========================================================================== */
 .footer.footer-align-center .footer-bottom {
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
   text-align: center;
+}
+
+.footer.footer-align-center .footer-bottom .footer-social {
+  order: -1;
 }
 
 .footer.footer-align-center .footer-legal-row,

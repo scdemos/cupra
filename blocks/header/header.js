@@ -39,6 +39,7 @@ const ICON_PATHS = {
   x: '<path d="M4.5 4h4l11 16h-4Z"/><path d="M19 4l-6.1 6.9M11.1 13.1 5 20"/>',
   tiktok: '<path d="M14 3.5v11.25a3.75 3.75 0 1 1-3.75-3.75"/><path d="M14 3.5c.4 2.8 2.2 4.5 5 4.75"/>',
   pinterest: '<circle cx="12" cy="12" r="8.5"/><path d="M9.8 10.2c.4-2 5.7-2.4 5.7 1 0 2.6-2.7 3.7-4 2.4M11.6 11.2 9.6 20.3"/>',
+  vimeo: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M7.5 10 9 9c1 0 1.6 5.5 2.6 6.5 1.6-1 3.6-4 4.1-6.5"/>',
   link: '<path d="M7 17 17 7M8 7h9v9"/>',
   bag: '<path d="M5.5 8h13l-1 12.5h-11L5.5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>',
   sparkle: '<path d="M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13l-5.6-2 5.6-2Z"/><path d="M18.5 3v3M17 4.5h3"/>',
@@ -327,6 +328,8 @@ export default async function decorate(block) {
   /* optional layout from page/site metadata, e.g. `nav-layout: rail` */
   const layout = getMetadata('nav-layout').trim().toLowerCase();
   const rail = layout === 'rail';
+  /* `drawer`: the hamburger menu at every width, no inline navigation */
+  const drawerLayout = layout === 'drawer';
   if (layout) {
     block.classList.add(`nav-layout-${layout}`);
     document.body.classList.add(`nav-layout-${layout}`);
@@ -490,7 +493,8 @@ export default async function decorate(block) {
     syncTheme();
   });
   syncTheme();
-  actions.append(themeBtn);
+  /* a site that fixes its color scheme (metadata `color-scheme: light | dark`) has no toggle */
+  if (!['light', 'dark'].includes(getMetadata('color-scheme').trim().toLowerCase())) actions.append(themeBtn);
 
   if (signIn) {
     const a = createTag('a', { class: 'header-signin', href: signIn.href });
@@ -548,6 +552,13 @@ export default async function decorate(block) {
     drawerActions.append(a);
   }
   if (signIn) wireAuth(authLinks);
+  /* a second list in the nav section: small secondary links below the drawer menu */
+  const secondary = navSec?.querySelectorAll(':scope > ul')[1];
+  if (secondary) {
+    const ul = createTag('ul', { class: 'header-drawer-secondary' });
+    secondary.querySelectorAll('a').forEach((l) => ul.append(createTag('li', {}, createTag('a', { href: authoredHref(l) }, l.textContent.trim()))));
+    drawerNav.append(ul);
+  }
   const drawerMarket = buildMarketSwitcher(toolsSec?.querySelector('ul'), labels, 'header-drawer-market');
   drawer.append(drawerNav, drawerActions);
   if (drawerMarket) drawer.append(drawerMarket);
@@ -599,6 +610,7 @@ export default async function decorate(block) {
   };
   menuBtn.addEventListener('click', () => setDrawer(menuBtn.getAttribute('aria-expanded') !== 'true'));
   closeOnEscape(drawer, () => setDrawer(false), menuBtn);
+  if (drawerLayout) return;
   window.matchMedia(rail ? '(width >= 900px)' : '(width >= 1200px)').addEventListener('change', (e) => {
     if (e.matches && !drawer.hidden) setDrawer(false);
   });

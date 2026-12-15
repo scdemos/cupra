@@ -72,14 +72,16 @@ const THEME_STORAGE_KEY = 'demo-theme';
  */
 function applyTheme(theme) {
   let t = theme;
+  // site default from metadata `color-scheme` (light | dark | auto); auto follows the OS
+  const preferred = (document.querySelector('meta[name="color-scheme"]')?.content || 'auto').toLowerCase();
+  const fixed = preferred === 'light' || preferred === 'dark';
   try {
     if (theme) localStorage.setItem(THEME_STORAGE_KEY, theme);
-    else t = localStorage.getItem(THEME_STORAGE_KEY);
+    // a fixed site scheme has no toggle, so a choice stored on another site of the origin can't win
+    else if (!fixed) t = localStorage.getItem(THEME_STORAGE_KEY);
   } catch (e) { /* storage unavailable */ }
   if (t !== 'light' && t !== 'dark') {
-    // site default from metadata `color-scheme` (light | dark | auto); auto follows the OS
-    const preferred = (document.querySelector('meta[name="color-scheme"]')?.content || 'auto').toLowerCase();
-    if (preferred === 'light' || preferred === 'dark') t = preferred;
+    if (fixed) t = preferred;
     else t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   document.documentElement.dataset.theme = t;

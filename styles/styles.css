@@ -27,36 +27,36 @@
    * To re-theme for a customer, re-assign the values only; never rename them.
    * Keep the ink ramp dark and the stone ramp light so text contrast holds.
    */
-  --ink-1000: #07060d;
-  --ink-950: #0e0c1a;
-  --ink-900: #151325;
-  --ink-800: #211e36;
-  --ink-700: #322e4b;
-  --stone-600: #565b6b;
-  --stone-500: #7a7f8f;
-  --stone-400: #a3a7b4;
-  --stone-300: #d0d3dc;
-  --stone-200: #e6e8ee;
-  --stone-100: #f2f3f7;
-  --stone-50: #f8f9fb;
+  --ink-1000: #09090b;
+  --ink-950: #101216;
+  --ink-900: #15181e;
+  --ink-800: #1f232b;
+  --ink-700: #2d323c;
+  --stone-600: #5d6470;
+  --stone-500: #8a909b;
+  --stone-400: #b3b7bf;
+  --stone-300: #d4d6db;
+  --stone-200: #e6e7ea;
+  --stone-100: #f2f2f3;
+  --stone-50: #fafafa;
   --white: #fff;
-  --flame-700: #b0240a;
-  --flame-600: #d6300d;
-  --flame-500: #ff4f1a;
-  --flame-400: #ff7a45;
-  --flame-100: #ffe8de;
-  --magenta-600: #c2185b;
-  --magenta-500: #ff2e7e;
-  --volt-400: #d6ff3d;
-  --aurora-600: #5b3fd9;
-  --aurora-500: #7c5cff;
-  --aurora-300: #b9a8ff;
-  --aurora-100: #efebff;
+  --flame-700: #7a4522;
+  --flame-600: #95572b;
+  --flame-500: #b26b3a;
+  --flame-400: #fafafa;
+  --flame-100: #f4e4d8;
+  --magenta-600: #7a4522;
+  --magenta-500: #b26b3a;
+  --volt-400: #d9a27b;
+  --aurora-600: #3d6f7c;
+  --aurora-500: #4f8a99;
+  --aurora-300: #9cc3cc;
+  --aurora-100: #e2eef1;
   --mint-600: #12805a;
   --mint-100: #dcf5ea;
   --amber-600: #8a5a00;
   --amber-100: #fdf1d6;
-  --gradient-vivid: linear-gradient(120deg, var(--flame-500) 0%, var(--magenta-500) 50%, var(--aurora-500) 100%);
+  --gradient-vivid: linear-gradient(120deg, var(--ink-800) 0%, var(--ink-900) 100%);
   --brand-font-sans: montserrat, montserrat-fallback, system-ui, sans-serif;
 
   /* BRAND TOKENS:end */
@@ -109,11 +109,11 @@
   --grid-gap-tight: clamp(0.75rem, 0.6rem + 0.6vw, 1.25rem);
 
   /* radii */
-  --radius-xs: 6px;
-  --radius-s: 10px;
-  --radius-m: 16px;
-  --radius-l: 24px;
-  --radius-xl: 36px;
+  --radius-xs: 4px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
   --radius-pill: 999px;
 
   /* borders, elevation, focus */
@@ -158,7 +158,7 @@
   --color-accent-hover: var(--flame-700);
   --color-accent-fill: var(--flame-600);
   --color-accent-fill-hover: var(--flame-700);
-  --color-accent-glow: rgb(214 48 13 / 40%);
+  --color-accent-glow: rgb(149 87 43 / 40%);
   --color-on-accent: var(--white);
   --color-accent-soft: var(--flame-100);
   --color-accent-text: var(--flame-700);
@@ -172,8 +172,8 @@
   --color-warning-soft: var(--amber-100);
   --color-danger: #b4231a;
   --color-header: rgb(255 255 255 / 86%);
-  --color-shadow: rgb(21 19 37 / 7%);
-  --color-shadow-strong: rgb(21 19 37 / 20%);
+  --color-shadow: rgb(21 24 30 / 7%);
+  --color-shadow-strong: rgb(21 24 30 / 20%);
   --art-ink: var(--ink-900);
   --art-paper: var(--stone-100);
   --art-flame: var(--flame-500);
@@ -193,25 +193,25 @@ main > .section.band,
 .surface-ink {
   color-scheme: dark;
 
-  --color-bg: var(--ink-950);
-  --color-surface: var(--ink-900);
+  --color-bg: var(--ink-900);
+  --color-surface: var(--ink-800);
   --color-surface-sunken: var(--ink-1000);
   --color-surface-raised: var(--ink-800);
   --color-text: var(--stone-100);
   --color-text-strong: var(--white);
-  --color-text-muted: #b4b6c6;
-  --color-border: #2a2742;
-  --color-border-strong: #3e3a5c;
+  --color-text-muted: var(--stone-400);
+  --color-border: rgb(250 250 250 / 14%);
+  --color-border-strong: rgb(250 250 250 / 30%);
   --color-accent: var(--flame-400);
-  --color-accent-hover: #ff9466;
+  --color-accent-hover: var(--stone-300);
   --color-accent-fill: var(--flame-400);
-  --color-accent-fill-hover: #ff9466;
-  --color-accent-glow: rgb(255 122 69 / 35%);
+  --color-accent-fill-hover: var(--stone-300);
+  --color-accent-glow: rgb(217 162 123 / 30%);
   --color-on-accent: var(--ink-1000);
-  --color-accent-soft: #3b1a17;
+  --color-accent-soft: rgb(250 250 250 / 10%);
   --color-accent-text: var(--flame-400);
   --color-secondary: var(--aurora-300);
-  --color-secondary-soft: #251d4d;
+  --color-secondary-soft: #17343b;
   --color-highlight: var(--volt-400);
   --color-focus: var(--volt-400);
   --color-success: #6fd6a6;
@@ -219,7 +219,7 @@ main > .section.band,
   --color-warning: #f1c35a;
   --color-warning-soft: #33280d;
   --color-danger: #ff8a7a;
-  --color-header: rgb(14 12 26 / 84%);
+  --color-header: rgb(21 24 30 / 84%);
   --color-shadow: rgb(0 0 0 / 30%);
   --color-shadow-strong: rgb(0 0 0 / 55%);
   --art-paper: var(--ink-800);
@@ -363,28 +363,28 @@ h6 {
   margin: 0 0 0.5em;
   color: var(--color-text-strong);
   font-family: var(--font-display);
-  font-weight: var(--weight-bold);
+  font-weight: 300;
   line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-snug);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   text-wrap: balance;
   scroll-margin: calc(var(--header-h) + 1rem);
 }
 
 h1 {
-  font-size: var(--step-5);
-  font-weight: var(--weight-black);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
+  font-size: var(--step-4);
+  line-height: 1.2;
 }
 
 h2 {
-  font-size: var(--step-4);
-  font-weight: var(--weight-black);
-  line-height: 1.1;
-  letter-spacing: var(--tracking-tight);
+  font-size: var(--step-3);
+  line-height: 1.25;
 }
 
-h3 { font-size: var(--step-2); }
+h3 {
+  font-size: var(--step-1);
+  font-weight: var(--weight-regular);
+}
 h4 { font-size: var(--step-1); }
 
 h5,
@@ -603,38 +603,34 @@ button.button.secondary {
 
   justify-content: center;
   gap: 0.55em;
-  min-height: 3rem;
-  padding: 0.75em 1.5em;
-  border: 1.5px solid var(--btn-border);
-  border-radius: var(--radius-pill);
+  min-height: 2.5rem;
+  padding: 0.7em 1em;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-xs);
   background: var(--btn-bg);
   color: var(--btn-fg);
-  font-size: var(--step-n1);
-  letter-spacing: 0.01em;
+  font-size: 0.875rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   line-height: 1.1;
   white-space: nowrap;
   transition:
     background-color var(--duration-1) var(--ease-out),
     color var(--duration-1) var(--ease-out),
-    border-color var(--duration-1) var(--ease-out),
-    transform var(--duration-2) var(--ease-out);
-}
-
-a.button.primary:any-link,
-button.button.primary {
-  box-shadow: 0 8px 20px -14px var(--color-accent-glow);
+    border-color var(--duration-1) var(--ease-out);
 }
 
 a.button.primary:any-link::after,
 button.button.primary::after {
-  color: inherit;
+  content: none;
 }
 
 a.button.secondary:any-link,
 button.button.secondary {
   --btn-bg: transparent;
   --btn-fg: var(--color-text-strong);
-  --btn-border: var(--color-border-strong);
+  --btn-border: var(--color-text-strong);
 }
 
 a.button.secondary:any-link::after,
@@ -647,15 +643,13 @@ button.button.primary:hover {
   --btn-bg: var(--color-accent-fill-hover);
 
   color: var(--btn-fg);
-  transform: translateY(-1px);
 }
 
 a.button.secondary:any-link:hover,
 button.button.secondary:hover {
-  --btn-border: var(--color-text-strong);
+  --btn-bg: rgb(250 250 250 / 10%);
 
   color: var(--btn-fg);
-  transform: translateY(-1px);
 }
 
 a.button[aria-disabled='true'],
@@ -800,7 +794,7 @@ main > .section.sunken {
 
 main > .section.ink {
   background:
-    radial-gradient(60% 80% at 100% 0%, rgb(124 92 255 / 14%), transparent 62%),
+    radial-gradient(60% 80% at 100% 0%, rgb(250 250 250 / 5%), transparent 62%),
     var(--color-bg);
 }
 
@@ -1224,6 +1218,86 @@ main > .section.head-row > .default-content-wrapper:first-child > p:nth-child(2)
   main > .section.overlap {
     margin-top: -12rem;
   }
+}
+
+/* stylelint-enable no-descending-specificity */
+
+/* stylelint-disable no-descending-specificity -- section styles below are grouped by style */
+
+/* contact-band: a centred help strip on a raised band (also inside fragments) */
+.section.contact-band {
+  padding-block: var(--gap-xl);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.section.contact-band > .default-content-wrapper {
+  max-width: 34rem;
+}
+
+.section.contact-band h2 {
+  margin-bottom: var(--gap-xs);
+  font-size: var(--step-2);
+  text-transform: none;
+}
+
+.section.contact-band a.button:any-link {
+  font-size: var(--step-n1);
+  font-weight: var(--weight-regular);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.section.contact-band a.button:any-link::after {
+  content: none;
+}
+
+/* subnav: a list of links as a frosted pill bar (section sub-navigation) */
+main > .section.subnav {
+  padding-block: var(--gap-s) 0;
+}
+
+main > .section.subnav ul {
+  display: flex;
+  gap: var(--gap-3xs);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: var(--gap-3xs);
+  overflow-x: auto;
+  border: var(--border);
+  border-radius: var(--radius-s);
+  background: rgb(250 250 250 / 8%);
+  backdrop-filter: blur(16px);
+  list-style: none;
+  scrollbar-width: none;
+}
+
+main > .section.subnav li {
+  flex: none;
+}
+
+main > .section.subnav a:any-link {
+  display: block;
+  padding: var(--gap-2xs) var(--gap-xs);
+  border-radius: var(--radius-xs);
+  color: var(--color-text-strong);
+  font-size: var(--step-n1);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+main > .section.subnav a:any-link:hover,
+main > .section.subnav li:first-child a:any-link {
+  background: rgb(250 250 250 / 14%);
+}
+
+/* footnotes: small legal notes under a section */
+main > .section.footnotes p {
+  margin-bottom: var(--gap-2xs);
+  color: var(--color-text-muted);
+  font-size: var(--step-n2);
+  line-height: 1.5;
 }
 
 /* stylelint-enable no-descending-specificity */

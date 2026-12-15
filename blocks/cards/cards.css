@@ -1380,3 +1380,348 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--cards-clamp);
 }
+
+/* ==========================================================================
+   overlay: the image fills the card; heading, text and link sit in a frosted
+   caption at the bottom. Modifiers: `top` (plain title at the top left, no
+   panel), `tall` (portrait 9:16 cards), `scroller` (one scrolling row, below).
+   Columns follow the card count: 2 cards → 2 columns, otherwise 3.
+   ========================================================================== */
+.cards.overlay > ul > li {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  isolation: isolate;
+}
+
+.cards.overlay > ul > li:hover {
+  box-shadow: none;
+}
+
+.cards.overlay .cards-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0;
+}
+
+.cards.overlay .cards-card-image img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.cards.overlay > ul > li > article,
+.cards.overlay .cards-card-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 20rem;
+}
+
+.cards.overlay .cards-card-body {
+  flex-grow: 0;
+  margin: var(--gap-xs);
+  padding: var(--gap-s) var(--gap-s) var(--gap-xs);
+  border-radius: var(--radius-s);
+  background: rgb(from var(--ink-900) r g b / 45%);
+  backdrop-filter: blur(16px);
+  color: var(--white);
+}
+
+.cards.overlay .cards-card-body :is(h2, h3, h4) {
+  margin: 0 0 var(--gap-2xs);
+  color: var(--white);
+  font-size: var(--step-0);
+  font-weight: var(--weight-regular);
+}
+
+.cards.overlay .cards-card-body p {
+  margin: 0 0 var(--gap-2xs);
+  font-size: var(--step-n1);
+}
+
+.cards.overlay .cards-card-body a:any-link {
+  color: var(--white);
+  font-size: var(--step-n1);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cards.overlay .cards-card-body a:any-link:not(.cards-card-primary)::after {
+  content: ' ›';
+}
+
+.cards.overlay.top > ul > li > article,
+.cards.overlay.top .cards-card-link {
+  justify-content: flex-start;
+}
+
+.cards.overlay.top .cards-card-body {
+  margin: 0;
+  padding: var(--gap-s);
+  border-radius: 0;
+  background: linear-gradient(rgb(0 0 0 / 55%), transparent);
+  backdrop-filter: none;
+}
+
+.cards.overlay.top .cards-card-body :is(h2, h3, h4) {
+  font-size: var(--step-1);
+  text-transform: none;
+}
+
+.cards.overlay.tall > ul > li > article,
+.cards.overlay.tall .cards-card-link {
+  min-height: 0;
+  aspect-ratio: 9 / 16;
+}
+
+.cards.overlay.tall .cards-card-body {
+  margin: 0;
+  padding: var(--gap-m) var(--gap-s);
+  border-radius: 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 60%));
+  backdrop-filter: none;
+}
+
+.cards.overlay.tall .cards-card-body :is(h2, h3, h4) {
+  font-size: var(--step-2);
+  font-weight: 300;
+}
+
+/* scroller: one row that scrolls horizontally, with previous / next buttons */
+.cards.scroller > ul {
+  display: flex;
+  gap: var(--gap-s);
+  overflow-x: auto;
+  padding-bottom: var(--gap-2xs);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards.scroller > ul::-webkit-scrollbar {
+  display: none;
+}
+
+.cards.scroller > ul > li {
+  flex: 0 0 min(72vw, 19rem);
+  scroll-snap-align: start;
+}
+
+.cards.scroller > ul:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.cards .cards-scroller-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gap-2xs);
+  margin-top: var(--gap-s);
+}
+
+.cards .cards-scroller-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-strong);
+  cursor: pointer;
+}
+
+.cards .cards-scroller-controls button::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-top: 1.5px solid currentcolor;
+  border-right: 1.5px solid currentcolor;
+  transform: translateX(-2px) rotate(45deg);
+}
+
+.cards .cards-scroller-controls .cards-scroller-prev::before {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.cards .cards-scroller-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* cutout: transparent product cut-outs on the page background, centred name + line */
+.cards.cutout > ul > li {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+.cards.cutout > ul > li:hover {
+  box-shadow: none;
+}
+
+.cards.cutout .cards-card-image {
+  background: transparent;
+}
+
+.cards.cutout .cards-card-image img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.cards.cutout .cards-card-body :is(h2, h3, h4) {
+  margin: var(--gap-xs) 0 var(--gap-3xs);
+  font-size: var(--step-1);
+}
+
+.cards.cutout .cards-card-body p {
+  color: var(--color-text-muted);
+  font-size: var(--step-n1);
+}
+
+@media (width >= 600px) {
+  .cards.overlay > ul,
+  .cards.cutout > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .cards.overlay > ul,
+  .cards.cutout > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards.overlay > ul:has(> li:nth-child(2):last-child),
+  .cards.cutout > ul:has(> li:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+  }
+
+  .cards.overlay > ul > li > article,
+  .cards.overlay .cards-card-link {
+    min-height: 24rem;
+  }
+
+  .cards.scroller > ul > li {
+    flex-basis: calc((100% - 3 * var(--gap-s)) / 4.3);
+  }
+}
+
+/* specs: product cards with label/value rows (h4 + text) and a button at the bottom */
+.cards.specs > ul > li {
+  padding: var(--gap-m);
+  border: var(--border);
+  border-radius: var(--radius-m);
+  background: rgb(250 250 250 / 6%);
+  text-align: start;
+}
+
+.cards.specs > ul > li:hover {
+  box-shadow: none;
+}
+
+.cards.specs .cards-card-body {
+  padding: 0;
+}
+
+.cards.specs .cards-card-body > p:first-child:has(+ h3) {
+  align-self: flex-start;
+  margin-bottom: var(--gap-xs);
+  padding: 0.2em 0.6em;
+  border-radius: var(--radius-xs);
+  background: var(--white);
+  color: var(--ink-1000);
+  font-size: var(--step-n2);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+}
+
+.cards.specs .cards-card-body h3 {
+  margin-bottom: var(--gap-xs);
+  font-size: var(--step-1);
+}
+
+.cards.specs .cards-card-body h4 {
+  margin: var(--gap-s) 0 var(--gap-3xs);
+  color: var(--color-text-muted);
+  font-size: var(--step-n2);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.06em;
+}
+
+.cards.specs .cards-card-body p {
+  margin: 0;
+  font-size: var(--step-n1);
+}
+
+.cards.specs .cards-card-body .button-container {
+  width: 100%;
+  margin-top: auto;
+  padding-top: var(--gap-m);
+}
+
+.cards.specs .cards-card-body .button-container .button {
+  width: 100%;
+}
+
+@media (width >= 900px) {
+  .cards.specs > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* one overlay card on its own: a wide banner with the caption panel on the right */
+.cards.overlay > ul:has(> li:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none;
+}
+
+.cards.overlay > ul > li:only-child > article,
+.cards.overlay > ul > li:only-child .cards-card-link {
+  min-height: 22rem;
+}
+
+@media (width >= 900px) {
+  .cards.overlay > ul > li:only-child > article,
+  .cards.overlay > ul > li:only-child .cards-card-link {
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .cards.overlay > ul > li:only-child .cards-card-body {
+    width: min(28rem, 40%);
+    margin: var(--gap-m);
+    padding: var(--gap-m);
+  }
+
+  .cards.overlay > ul > li:only-child .cards-card-body :is(h2, h3) {
+    font-size: var(--step-2);
+    font-weight: 300;
+  }
+}
+
+/* product cut-outs at the top of spec cards */
+.cards.specs .cards-card-image {
+  margin: calc(-1 * var(--gap-xs)) 0 var(--gap-s);
+  background: transparent;
+}
+
+.cards.specs .cards-card-image img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.cards.specs .cards-card-body > p:first-child:not(:has(+ h3)) {
+  margin-bottom: var(--gap-3xs);
+  color: var(--color-text-muted);
+  font-size: var(--step-n2);
+  text-transform: uppercase;
+}

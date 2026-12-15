@@ -23,12 +23,12 @@ main > .section:has(> .carousel-wrapper:last-child) {
   --color-text-strong: var(--white);
   --color-border-strong: rgb(255 255 255 / 55%);
   --color-accent-fill: var(--flame-400);
-  --color-accent-fill-hover: #ff9466;
-  --color-accent-glow: rgb(255 122 69 / 35%);
+  --color-accent-fill-hover: var(--stone-300);
+  --color-accent-glow: rgb(217 162 123 / 30%);
   --color-on-accent: var(--ink-1000);
   --color-accent-text: var(--flame-400);
   --color-link: var(--flame-400);
-  --color-link-hover: #ff9466;
+  --color-link-hover: var(--stone-300);
   --color-focus: var(--volt-400);
   --focus-ring: 0 0 0 var(--focus-offset) var(--color-bg), 0 0 0 calc(var(--focus-offset) + var(--focus-width)) var(--color-focus);
   --carousel-glass: color-mix(in srgb, var(--ink-1000) 60%, transparent);
@@ -108,9 +108,9 @@ main > .section:has(> .carousel-wrapper:last-child) {
   margin: 0 0 var(--gap-s);
   color: var(--color-text-strong);
   font-size: var(--step-5);
-  font-weight: var(--weight-black);
+  font-weight: 300;
   line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: 0.02em;
 }
 
 /* headings take programmatic focus on slide change; they are not controls, so no ring */
@@ -485,4 +485,112 @@ main > .section:has(> .carousel-wrapper:last-child) {
   width: 0.45rem;
   height: 0.55rem;
   border-width: 0 2px;
+}
+
+/* ---------- showcase: full-viewport slides, text bottom left, thumbnail tabs ----------
+   The dots become a strip of labelled thumbnails (third cell of each row). */
+.carousel.showcase .carousel-slide {
+  align-items: flex-end;
+  min-height: calc(100svh - var(--header-h, 5.5rem));
+}
+
+.carousel.showcase .carousel-slide-media::after {
+  background: linear-gradient(0deg,
+    color-mix(in srgb, var(--ink-1000) 80%, transparent) 0%,
+    color-mix(in srgb, var(--ink-1000) 25%, transparent) 45%,
+    transparent 70%);
+}
+
+.carousel.showcase .carousel-slide-content {
+  width: calc(100% - 2 * var(--gutter));
+  padding-block: var(--gap-3xl) 11rem;
+}
+
+.carousel.showcase .carousel-slide-content > p:first-child:not(.button-container) {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.carousel.showcase .carousel-slide-content :is(h1, h2, h3) {
+  margin-bottom: var(--gap-2xs);
+  font-size: var(--step-6);
+}
+
+/* stylelint-disable-next-line no-descending-specificity -- variant section, ordered by variant */
+.carousel.showcase .carousel-slide-content p:not(.button-container) {
+  font-size: var(--step-0);
+}
+
+.carousel.showcase .carousel-controls {
+  right: 0;
+  bottom: var(--gap-m);
+  left: 0;
+  width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+  transform: none;
+}
+
+.carousel.showcase .carousel-prev {
+  display: none;
+}
+
+.carousel.showcase .carousel-thumbs {
+  flex: 1;
+  gap: var(--gap-xs);
+  overflow-x: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  scrollbar-width: none;
+}
+
+.carousel.showcase .carousel-thumbs .carousel-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--gap-3xs);
+  width: 9rem;
+  height: auto;
+  padding: var(--gap-2xs) var(--gap-xs) var(--gap-xs);
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  background: rgb(250 250 250 / 10%);
+  backdrop-filter: blur(12px);
+  color: var(--color-text-strong);
+  font-size: var(--step-n1);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.carousel.showcase .carousel-thumbs .carousel-dot::before,
+.carousel.showcase .carousel-thumbs .carousel-dot::after {
+  content: none;
+}
+
+.carousel.showcase .carousel-thumbs .carousel-dot.active {
+  border-color: rgb(250 250 250 / 70%);
+}
+
+.carousel.showcase .carousel-thumbs .carousel-dot.active .carousel-thumb-label {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.carousel.showcase .carousel-thumbs :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+  object-fit: contain;
+}
+
+@media (width >= 900px) {
+  .carousel.showcase .carousel-thumbs .carousel-dot {
+    width: 10rem;
+  }
 }

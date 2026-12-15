@@ -25,6 +25,15 @@ function showSlide(block, index, { focus = false } = {}) {
     dot.setAttribute('aria-current', i === next ? 'true' : 'false');
   });
 
+  /* showcase thumbnails scroll sideways on small screens: keep the active one in view */
+  const strip = block.querySelector('.carousel-thumbs');
+  const activeDot = strip?.querySelector('.carousel-dot.active');
+  if (activeDot && strip.scrollWidth > strip.clientWidth) {
+    const offset = activeDot.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    const left = strip.scrollLeft + offset - (strip.clientWidth - activeDot.offsetWidth) / 2;
+    strip.scrollTo({ left, behavior: 'smooth' });
+  }
+
   if (focus) slides[next].querySelector('h1, h2, h3')?.focus({ preventScroll: true });
 }
 
@@ -132,15 +141,42 @@ function buildControls(block, count) {
 }
 
 /**
+ * `showcase`: the dots become a strip of labelled thumbnails, one per slide, from each row's
+ * optional third cell (a picture and a label; without it the slide's heading is the label).
+ * @param {Element} block
+ * @param {Element[]} thumbs third cells, in slide order
+ */
+function buildThumbs(block, thumbs) {
+  const dots = block.querySelector('.carousel-dots');
+  if (!dots) return;
+  dots.classList.add('carousel-thumbs');
+  [...dots.querySelectorAll('.carousel-dot')].forEach((dot, i) => {
+    const cell = thumbs[i];
+    const img = cell?.querySelector('picture img');
+    const label = cell?.textContent.trim()
+      || block.querySelectorAll('.carousel-slide')[i]?.querySelector('h1, h2, h3')?.textContent.trim() || '';
+    if (img) dot.append(createOptimizedPicture(img.src, '', false, [{ width: '320' }]));
+    dot.append(createTag('span', { class: 'carousel-thumb-label' }, label));
+    dot.setAttribute('aria-label', label || dot.getAttribute('aria-label'));
+  });
+}
+
+/**
  * Carousel: each row is a slide (image cell, content cell).
  * Variants: `whats-new` is a light, compact look for announcements in a dialog (the line above
  * a slide's heading becomes its label); `autoplay` rotates slides with a progress indicator
  * (pause button; also paused
- * on hover/focus).
+ * on hover/focus); `showcase` labels the dots with thumbnails.
  * @param {Element} block
  */
 export default function decorate(block) {
   const rows = [...block.children];
+  const showcase = block.classList.contains('showcase');
+  const thumbs = showcase ? rows.map((row) => {
+    const cell = row.children[2];
+    cell?.remove();
+    return cell;
+  }) : [];
   block.setAttribute('role', 'region');
   block.setAttribute('aria-roledescription', 'carousel');
   block.setAttribute('aria-label', 'Featured');
@@ -150,6 +186,7 @@ export default function decorate(block) {
   block.replaceChildren(track);
 
   if (rows.length > 1) block.append(buildControls(block, rows.length));
+  if (showcase) buildThumbs(block, thumbs);
   showSlide(block, 0);
   if (rows.length > 1) startAutoplay(block);
 }

@@ -965,3 +965,133 @@ body.nav-layout-rail {
     transform: translateX(-6px);
   }
 }
+
+/* secondary links under the drawer menu (a second list in the nav section) */
+.header .header-drawer-secondary {
+  margin: var(--gap-m) 0 0;
+  padding: var(--gap-m) 0 0;
+  border-top: var(--border);
+  list-style: none;
+}
+
+.header .header-drawer-secondary a {
+  display: block;
+  padding: var(--gap-2xs) 0;
+  color: var(--color-text-muted);
+  font-size: var(--step-n1);
+  text-decoration: none;
+}
+
+.header .header-drawer-secondary a:hover {
+  color: var(--color-text-strong);
+}
+
+/* ==========================================================================
+   Layout: drawer (metadata `nav-layout: drawer`)
+   The hamburger menu at every width: logo left, tools and menu button right, the
+   navigation in a frosted overlay panel. No inline navigation.
+   ========================================================================== */
+body.nav-layout-drawer {
+  --announce-h: 0px;
+  --header-h: 5.5rem;
+  --chrome-h: var(--header-h);
+}
+
+body.nav-layout-drawer header:has(> .header) {
+  position: relative;
+}
+
+.header.nav-layout-drawer .header-bar {
+  border-bottom: 0;
+  background: var(--color-bg);
+  backdrop-filter: none;
+}
+
+.header.nav-layout-drawer .header-inner {
+  justify-content: space-between;
+  width: calc(100% - 2 * var(--gutter));
+}
+
+.header.nav-layout-drawer .header-logo {
+  width: auto;
+  height: 2.25rem;
+}
+
+/* the logo carries the wordmark */
+.header.nav-layout-drawer .header-brand > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.header.nav-layout-drawer .header-drawer {
+  inset: var(--header-h) var(--gap-s) var(--gap-s);
+  padding: var(--gap-s) var(--gap-m) var(--gap-l);
+  border: var(--border);
+  border-radius: var(--radius-m);
+  background: rgb(from var(--color-bg) r g b / 72%);
+  backdrop-filter: blur(24px) saturate(140%);
+}
+
+.header.nav-layout-drawer .header-drawer nav details,
+.header.nav-layout-drawer .header-drawer nav .header-drawer-link {
+  border-bottom: 0;
+}
+
+.header.nav-layout-drawer .header-drawer nav summary,
+.header.nav-layout-drawer .header-drawer nav .header-drawer-link {
+  min-height: 3rem;
+  padding-block: var(--gap-xs);
+  font-size: var(--step-0);
+  font-weight: var(--weight-regular);
+  letter-spacing: normal;
+}
+
+.header.nav-layout-drawer .header-drawer nav summary .chrome-icon {
+  transform: rotate(-90deg);
+}
+
+.header.nav-layout-drawer .header-drawer nav details[open] summary .chrome-icon {
+  transform: rotate(0deg);
+}
+
+.header.nav-layout-drawer .header-drawer nav details ul {
+  padding-inline-start: var(--gap-s);
+}
+
+.header.nav-layout-drawer .header-drawer nav details li a {
+  font-weight: var(--weight-regular);
+}
+
+@media (width >= 900px) {
+  .header.nav-layout-drawer .header-logo {
+    height: 3rem;
+  }
+
+  .header.nav-layout-drawer .header-drawer nav {
+    columns: 1;
+    max-width: 40rem;
+  }
+}
+
+@media (width >= 1200px) {
+  .header.nav-layout-drawer .header-nav {
+    display: none;
+  }
+
+  .header.nav-layout-drawer .header-menu {
+    display: inline-flex;
+  }
+
+  /* sign-in lives in the drawer */
+  .header.nav-layout-drawer .header-signin {
+    display: none;
+  }
+
+  .header.nav-layout-drawer .header-drawer:not([hidden]) {
+    display: block;
+  }
+}
